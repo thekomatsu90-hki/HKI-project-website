@@ -2405,6 +2405,12 @@ img{max-width:100%}
 /* 등장 연출 중에도 배지는 항상 보이게 */
 .rv-clip .badge{opacity:1;transform:none}
 
+/* 숙소 목록 사진: 같은 비율로 맞추고, 좁은 화면에서는 칸 너비에 맞춰 크게 보인다 */
+.cards[data-group="stay"] .card > img{display:block!important;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:900px){
+  .cards[data-group="stay"] .card > img{grid-column:1/-1;margin-top:14px;aspect-ratio:16/9;max-height:300px}
+}
+
 /* 2) 모바일: 숙소·골프 목록 카드의 작은 썸네일 숨김 */
 @media (max-width:760px){
   /* 골프 카드(.ph 안) · 숙소 카드(직속 img) 두 구조 모두 숨김 */
