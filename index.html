@@ -693,7 +693,7 @@ header.hide{transform:translateY(-102%)}
 .ms-differs h4{font-size:clamp(16px,1.35vw,20px);font-weight:300;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
 .ms-differs p{margin:0;font-size:13.5px;color:#2F3A32;line-height:1.85}
 @media(max-width:720px){.ms-differs{grid-template-columns:1fr}}
-.ms-admin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.ms-admin{display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:16px;margin-top:26px}
 .ms-admin > div{padding:22px 24px;border:1px solid rgba(165,133,74,.32);
   background:linear-gradient(135deg,rgba(165,133,74,.1),rgba(165,133,74,.04))}
 .ms-admin b{display:block;font-weight:400;color:var(--ink);margin-bottom:10px;font-size:14px;letter-spacing:.06em}
@@ -701,7 +701,7 @@ header.hide{transform:translateY(-102%)}
 .ms-admin li,.ms-admin p{margin:0;font-size:13.5px;color:#2F3A32;line-height:1.85;padding:4px 0}
 .ms-admin .acct{font-family:var(--lat);letter-spacing:.06em;font-size:16px;color:var(--ink)}
 .ms-admin .note{font-size:12.5px;color:#5A665C;margin-top:8px;line-height:1.75}
-@media(max-width:720px){.ms-admin{grid-template-columns:1fr}}
+@media(max-width:980px){.ms-admin{grid-template-columns:1fr}}
 
 .ms-benefits{margin-top:clamp(56px,7vw,96px);position:relative;
   padding:clamp(40px,5vw,64px) clamp(22px,3vw,48px);background:var(--ink);color:#E8E8E2;
@@ -3259,14 +3259,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 
     <ul class="ms-notes">
       <li>상기 내용은 상황에 따라 변동될 수 있습니다.</li>
-    
-
-    <div class="ms-xfer">
-      <b>회원증서</b>
-      <p>야마시로GC · 후쿠이국제CC · 와카사CC 공동 발행</p>
-    </div>
+    </ul>
 
     <div class="ms-admin">
+      <div>
+        <b>회원증서</b>
+        <p>야마시로GC · 후쿠이국제CC · 와카사CC 공동 발행</p>
+      </div>
       <div>
         <b>구비서류</b>
         <ul>
@@ -3282,12 +3281,6 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <p>예금주 (주)한국산업양행</p>
         <p class="note">결제는 온라인 계좌이체만 유효합니다. 안내된 계좌 외 입금으로 발생한 사고는 책임지지 않습니다.</p>
       </div>
-    </div>
-
-    <div class="ms-xfer">
-      <b>송영비 안내</b>
-      <p>야마시로 · 후쿠이 국제: 4박 5일 기준 1인 5,000엔 / 추가 1일당 1인 1,000엔<br>
-         와카사 CC: 1인당 편도 6,000엔 / 왕복 12,000엔</p>
     </div>
 
     <div class="ms-actions">
