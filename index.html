@@ -697,6 +697,12 @@ header.hide{transform:translateY(-102%)}
 .ms-differs p{margin:0;font-size:13.5px;color:#2F3A32;line-height:1.85}
 .ms-app{display:inline-block;margin-top:14px;padding:6px 0 5px;font-size:13.5px;font-weight:400;color:#7A5F2C;border-bottom:1px solid var(--brass);transition:color .35s}
 .ms-app:hover{color:var(--ink)}
+.ms-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ms-dl-t{flex:0 0 100%;font-size:12.5px;color:#5A6259}
+.ms-dl a{flex:1 1 112px;max-width:168px;padding:11px 14px 12px;border:1px solid var(--brass);font-size:15px;line-height:1.4;color:var(--ink);background:rgba(255,255,255,.45);transition:background .35s,color .35s}
+.ms-dl a small{display:block;font-size:11.5px;color:#7A5F2C;transition:color .35s}
+.ms-dl a:hover,.ms-dl a:focus-visible{background:var(--ink);color:#fff}
+.ms-dl a:hover small,.ms-dl a:focus-visible small{color:var(--brass-l)}
 @media(max-width:720px){.ms-differs{grid-template-columns:1fr}}
 .ms-admin{display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:16px;margin-top:26px}
 .ms-admin > div{padding:22px 24px;border:1px solid rgba(165,133,74,.32);
@@ -3138,6 +3144,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <h4>예약의 투명성이 다릅니다</h4>
         <p>일본 골프회원권 최초, AI비서를 통한 “회원 전용 예약APP”을 운영합니다.<br>예약 · 일정 관리 · AI 맞춤 스케줄 · 알림 · 결제까지 투명하게 확인하실 수 있으며, 회원전담 예약팀이 함께합니다.</p>
         <a class="ms-app" href="https://hki.golf.k-biz.ai/" target="_blank" rel="noopener">회원전용 앱으로 가기 <span aria-hidden="true">→</span></a>
+        <div class="ms-dl">
+          <span class="ms-dl-t">HKI GOLF 앱 다운로드</span>
+          <a href="https://play.google.com/store/apps/details?id=ai.kbiz.golf.hki" target="_blank" rel="noopener"><small>안드로이드</small>Google Play</a>
+          <a href="https://apps.apple.com/kr/app/hki-golf/id6819640355" target="_blank" rel="noopener"><small>아이폰</small>App Store</a>
+        </div>
       </article>
     </div>
 
