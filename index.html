@@ -58,6 +58,9 @@ body{overflow-anchor:none;margin:0;background:var(--paper);color:var(--ink);font
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--sans);font-weight:200;margin:0;letter-spacing:-.04em;line-height:1.32}
+/* 한글 줄바꿈: 단어 중간에서 끊지 않고, 마지막 줄에 한 단어만 남지 않게 한다 */
+body{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
 p{margin:0}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 
@@ -1623,6 +1626,7 @@ footer .bot{padding-top:22px;opacity:.72}
 .card p{font-size:13.5px;color:#8E958B;margin:9px 0 0;line-height:1.75;max-width:52ch;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lt .card p{color:var(--moss)}
+.card p,.grid4 p{-webkit-line-clamp:none!important}
 .card .more{display:flex;align-items:center;gap:11px;margin-top:14px;
   font-family:var(--lat);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
   color:var(--brass-l);transition:gap 1s cubic-bezier(.16,.65,.2,1)}
@@ -1772,6 +1776,8 @@ header,.quick,.mbar,.totop,.smap,.resume,.prog{isolation:isolate}
 /* ── 체험 캐러셀 ─────────────────────────── */
 .xcar{--galw:clamp(260px,30vw,400px)}
 .xcar .galtrack{align-items:stretch}
+@media(min-width:721px){.galwrap.xcar{--galw:calc((100% - var(--galgap))/2)}}
+@media(min-width:1081px){.galwrap.xcar{--galw:calc((100% - 2*var(--galgap))/3)}}
 .xslide{flex:0 0 var(--galw);width:var(--galw)}
 .xslide{background:none;border:0;padding:0;cursor:pointer;text-align:left;
   flex:0 0 var(--galw);width:var(--galw);font-family:var(--sans);color:inherit;
@@ -2936,34 +2942,34 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   <nav class="gnb">
     <span class="gi"><a href="#membership">MEMBERSHIP</a>
       <div class="dd">
-        <a href="#membership">입회안내 <em>회원 요금 · 혜택 · 전용 앱</em></a>
-        <a href="#membership" data-ms-open>등급 · 구비서류 <em>브론즈 · 실버 · 골드</em></a>
+        <a href="#membership">입회안내 <em>회원 요금 · 혜택 · 전용 앱</em></a>
+        <a href="#membership" data-ms-open>등급 · 구비서류 <em>브론즈 · 실버 · 골드</em></a>
         <a href="#membership" data-open="inquiry">상담신청 <em>02-2051-1243</em></a>
       </div></span>
     <span class="gi"><a href="#access">LOCATION</a>
       <div class="dd">
         <a href="#access">일본 속 고마츠 <em>지도에서 위치 확인</em></a>
-        <a href="#access">Access Map <em>공항 · 골프장 · 호텔 위치</em></a>
-        <a href="#access">Travel Time <em>공항 25분 · 호텔→야마시로 7분</em></a>
+        <a href="#access">Access Map <em>공항 · 골프장 · 호텔 위치</em></a>
+        <a href="#access">Travel Time <em>공항 25분 · 호텔→야마시로 7분</em></a>
       </div></span>
     <span class="gi"><a href="#golf">COURSES</a>
       <div class="dd">
-        <a href="#yamashiro">Yamashiro Golf Club <em>야마시로 골프클럽 · 36H</em></a>
-        <a href="#fukui">Fukui Kokusai CC <em>후쿠이 국제 컨트리클럽 · 27H</em></a>
-        <a href="#wakasa">Wakasa Country Club <em>와카사 컨트리클럽 · 27H</em></a>
+        <a href="#yamashiro">Yamashiro Golf Club <em>야마시로 골프클럽 · 36H</em></a>
+        <a href="#fukui">Fukui Kokusai CC <em>후쿠이 국제 컨트리클럽 · 27H</em></a>
+        <a href="#wakasa">Wakasa Country Club <em>와카사 컨트리클럽 · 27H</em></a>
       </div></span>
     <span class="gi"><a href="#stay">STAY</a>
       <div class="dd">
-        <a href="#ruriko">Rurikoh <em>루리코 · 117실</em></a>
-        <a href="#hatori">Hatori <em>하토리 · 67실</em></a>
+        <a href="#ruriko">Rurikoh <em>루리코 · 117실</em></a>
+        <a href="#hatori">Hatori <em>하토리 · 67실</em></a>
         <a href="#bizhotel">Business Hotel <em>비즈니스 호텔</em></a>
-        <a href="#wakasastay">Wakasa CC Resort <em>와카사 골프리조트 · 11실</em></a>
+        <a href="#wakasastay">Wakasa CC Resort <em>와카사 골프리조트 · 11실</em></a>
       </div></span>
     <span class="gi"><a href="#experience">EXPERIENCE</a>
       <div class="dd">
-        <a href="#experience">Onsen &amp; Culture <em>온천 순례 · 사케 · 전통 예능</em></a>
-        <a href="#experience">Sights <em>도진보 · 미야다니 · 포장마차 거리</em></a>
-        <a href="#experience">Dining <em>에치젠 게 · 소바 · 와카사 소고기</em></a>
+        <a href="#experience">Onsen &amp; Culture <em>온천 순례 · 사케 · 전통 예능</em></a>
+        <a href="#experience">Sights <em>도진보 · 미야다니 · 포장마차 거리</em></a>
+        <a href="#experience">Dining <em>에치젠 게 · 소바 · 와카사 소고기</em></a>
       </div></span>
     <span class="gi"><a href="#hki">BY HKI</a></span>
   </nav>
@@ -3026,10 +3032,10 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <div class="row" style="margin-top:26px"><span>입회문의</span><b>02-2051-1243</b></div>
     <nav>
       <a href="#news">예약 및 취소 안내</a>
-      <a href="#news">멤버십 양도 · 명의변경</a>
+      <a href="#news">멤버십 양도 · 명의변경</a>
       <a href="#stay">객실 및 숙박 안내</a>
       <a href="#golf">골프 관련 비용</a>
-      <a href="#experience">여행 · 관광 정보</a>
+      <a href="#experience">여행 · 관광 정보</a>
       <a href="#hki">사이트맵</a>
     </nav>
   </div>
@@ -3081,13 +3087,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="ch" style="margin-bottom:28px">
         <span class="ch-no">01</span>
         <div class="ch-meta">
-          <span class="eyebrow" style="margin:0">Membership · Komatsu 90</span>
-          <span class="ch-label">브론즈 · 실버 · 골드 · 평생 회원권</span>
+          <span class="eyebrow" style="margin:0">Membership · Komatsu 90</span>
+          <span class="ch-label">브론즈 · 실버 · 골드 · 평생 회원권</span>
         </div>
       </div>
       <h2>가장 특별한 라운드를,<br><em>하나의 멤버십</em>으로</h2>
       <span class="ms-hero-rule"></span>
-      <p class="lede">야마시로 · 후쿠이 국제 · 와카사, 총 90홀을 하나의 멤버십으로 이용 <span class="nowrap">합니다.</span>
+      <p class="lede">야마시로 · 후쿠이 국제 · 와카사, 총 90홀을 하나의 멤버십으로 이용합니다.
         ㈜한국산업양행이 세 골프장을 직접 소유·운영합니다.</p>
     </div>
   </div>
@@ -3100,12 +3106,12 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <article>
         <span class="n">01</span>
         <h4>회원 요금이 다릅니다</h4>
-        <p>골프 + 숙박 + 조식을 하나의 회원 요금으로 이용합니다. 비즈니스 호텔 · 와카사 CC 리조트는 주중 15,000엔 / 주말 16,000엔, 온천 료칸(루리코 · 하토리)은 주중 20,000엔 / 주말 21,000엔입니다. 18홀 그린피, 카트비, 2인 1실 숙박, 조식이 포함됩니다.</p>
+        <p>골프 + 숙박 + 조식을 하나의 회원 요금으로 이용합니다. 비즈니스 호텔 · 와카사 CC 리조트는 주중 15,000엔 / 주말 16,000엔, 온천 료칸(루리코 · 하토리)은 주중 20,000엔 / 주말 21,000엔입니다. 18홀 그린피, 카트비, 2인 1실 숙박, 조식이 포함됩니다.</p>
       </article>
       <article>
         <span class="n">02</span>
         <h4>잠자는 곳이 다릅니다</h4>
-        <p>야마시로 온천의 료칸 — 루리코 · 하토리. 골프장에서 차로 5~15분 거리의 온천 숙소에서 머뭅니다.</p>
+        <p>야마시로 온천의 료칸 — 루리코 · 하토리. 골프장에서 차로 5~15분 거리의 온천 숙소에서 머뭅니다.</p>
       </article>
       <article>
         <span class="n">03</span>
@@ -3115,14 +3121,14 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <article>
         <span class="n">04</span>
         <h4>예약의 투명성이 다릅니다</h4>
-        <p>일본 골프 멤버십 최초 회원 전용 앱. 예약 · 일정 관리 · AI 맞춤 스케줄 · 알림 · 결제까지 투명하게 운영합니다. 회원전담 예약팀이 함께합니다.</p>
+        <p>일본 골프 멤버십 최초 회원 전용 앱. 예약 · 일정 관리 · AI 맞춤 스케줄 · 알림 · 결제까지 투명하게 운영합니다. 회원전담 예약팀이 함께합니다.</p>
       </article>
     </div>
 
     <div class="ms-teaser rv">
       <div class="ms-teaser-copy">
-        <h3>입회금 · 회원 요금 · 구비서류까지<br>자세히 안내합니다</h3>
-        <p>브론즈 · 실버 · 골드 등급, 회원 요금, 회원 전용 앱과 입회 절차를 한곳에서 확인하세요.</p>
+        <h3>입회금 · 회원 요금 · 구비서류까지<br>자세히 안내합니다</h3>
+        <p>브론즈 · 실버 · 골드 등급, 회원 요금, 회원 전용 앱과 입회 절차를 한곳에서 확인하세요.</p>
       </div>
       <div class="ms-teaser-actions">
         <button type="button" class="btn-solid" data-ms-open style="border:0;cursor:pointer;font-family:var(--lat)">멤버십 알아보기</button>
@@ -3145,7 +3151,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="ms-tier-top"><span class="ms-tier-lab">Bronze</span></div>
         <h4>브론즈</h4>
         <p class="ms-price">1,080<small>만원</small></p>
-        <p class="ms-tier-meta">평생 회원권 · 회원 1인 + 동반 1인 (최대 2인)</p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 1인 + 동반 1인 (최대 2인)</p>
         <ul class="ms-tier-list">
           <li>무기명 위임 연 1회</li>
           <li>90홀 통합 이용</li>
@@ -3158,7 +3164,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="ms-tier-top"><span class="ms-tier-lab">Silver</span></div>
         <h4>실버</h4>
         <p class="ms-price">2,280<small>만원</small></p>
-        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 3인 (최대 4명)</p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 3인 (최대 4명)</p>
         <ul class="ms-tier-list">
           <li>무기명 위임 연 2회</li>
           <li>90홀 통합 이용</li>
@@ -3174,7 +3180,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         </div>
         <h4>골드</h4>
         <p class="ms-price">3,680<small>만원</small></p>
-        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 7인 (최대 8명)</p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 7인 (최대 8명)</p>
         <ul class="ms-tier-list">
           <li>무기명 위임 연 5회</li>
           <li>90홀 통합 이용</li>
@@ -3194,7 +3200,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <article><span class="n">03</span><h4>원스톱 여행 케어</h4><p>공항 픽업부터 숙박·라운드 일정까지 컨시어지가 한곳에서 챙깁니다.</p></article>
       <article><span class="n">04</span><h4>멤버 전용 프로그램</h4><p>프라이빗 토너먼트, 비즈니스 행사, 초청 프로그램을 운영합니다.</p></article>
       <article><span class="n">05</span><h4>전담 멤버십 컨시어지</h4><p>예약부터 일정 조율까지 전담 컨시어지가 세심하게 관리합니다.</p></article>
-      <article><span class="n">06</span><h4>세 개의 프라이빗 클럽</h4><p>야마시로 · 후쿠이 국제 · 와카사, 하나의 멤버십으로 세 곳을 이용합니다.</p></article>
+      <article><span class="n">06</span><h4>세 개의 프라이빗 클럽</h4><p>야마시로 · 후쿠이 국제 · 와카사, 하나의 멤버십으로 세 곳을 이용합니다.</p></article>
     </div>
 
     <div class="ms-bh" style="margin-top:clamp(36px,4vw,52px)">
@@ -3220,9 +3226,9 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           </tr>
           <tr>
             <th scope="row">회원구성</th>
-            <td>회원 1인 + 동반 1인<br>(최대 2인)</td>
-            <td>회원 2인 + 동반 3인<br>(최대 4명)</td>
-            <td>회원 2인 + 동반 7인<br>(최대 8명)</td>
+            <td>회원 1인 + 동반 1인<br>(최대 2인)</td>
+            <td>회원 2인 + 동반 3인<br>(최대 4명)</td>
+            <td>회원 2인 + 동반 7인<br>(최대 8명)</td>
           </tr>
           <tr>
             <th scope="row">무기명 위임</th>
@@ -3236,23 +3242,23 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           </tr>
           <tr>
             <th scope="row">회원요금</th>
-            <td colspan="3"><b>기본</b> — 비즈니스 호텔 · 와카사 CC 리조트 (골프 + 숙박 + 조식)<br>주중 15,000엔 / 주말 16,000엔<br><b>온천 료칸</b> — 루리코 · 하토리 (골프 + 숙박 + 조식)<br>주중 20,000엔 / 주말 21,000엔</td>
+            <td colspan="3"><b>기본</b> — 비즈니스 호텔 · 와카사 CC 리조트 (골프 + 숙박 + 조식)<br>주중 15,000엔 / 주말 16,000엔<br><b>온천 료칸</b> — 루리코 · 하토리 (골프 + 숙박 + 조식)<br>주중 20,000엔 / 주말 21,000엔</td>
           </tr>
           <tr>
             <th scope="row">포함사항</th>
-            <td colspan="3">18홀 그린피 · 카트비 · 2인 1실 숙박 · 조식 · 락커 · 사우나</td>
+            <td colspan="3">18홀 그린피 · 카트비 · 2인 1실 숙박 · 조식 · 락커 · 사우나</td>
           </tr>
           <tr>
             <th scope="row">불포함사항</th>
-            <td colspan="3">왕복 항공권 · 왕복 송영비 · 여행자 보험 · 2인 플레이 차지 · 싱글 룸업 차지 · 객실 업그레이드 · 개별 이동비용 · 추가 라운드 · 중식 · 석식 · 료칸 온천 입욕세(1일 150엔/인/박) 등</td>
+            <td colspan="3">왕복 항공권 · 왕복 송영비 · 여행자 보험 · 2인 플레이 차지 · 싱글 룸업 차지 · 객실 업그레이드 · 개별 이동비용 · 추가 라운드 · 중식 · 석식 · 료칸 온천 입욕세(1일 150엔/인/박) 등</td>
           </tr>
           <tr>
             <th scope="row">적용코스</th>
-            <td colspan="3">총 90홀 — 야마시로 GC 36홀 · 후쿠이 국제 CC 27홀 · 와카사 CC 27홀</td>
+            <td colspan="3">총 90홀 — 야마시로 GC 36홀 · 후쿠이 국제 CC 27홀 · 와카사 CC 27홀</td>
           </tr>
           <tr>
             <th scope="row">기타</th>
-            <td colspan="3">추가 9홀 주중/주말 4,000엔 · 3인 플레이 추가요금 없음 · 양도·양수 2회 가능 (명의개서료 88만원)</td>
+            <td colspan="3">추가 9홀 주중/주말 4,000엔 · 3인 플레이 추가요금 없음 · 양도·양수 2회 가능 (명의개서료 88만원)</td>
           </tr>
         </tbody>
       </table>
@@ -3265,12 +3271,12 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <div class="ms-admin">
       <div>
         <b>회원증서</b>
-        <p>야마시로GC · 후쿠이국제CC · 와카사CC 공동 발행</p>
+        <p>야마시로GC · 후쿠이국제CC · 와카사CC 공동 발행</p>
       </div>
       <div>
         <b>구비서류</b>
         <ul>
-          <li>개인: 신분증, 여권 사본, 인감증명서 (정회원 및 기명회원 각각 필요) / 개인사업자인 경우 사업자등록증 추가</li>
+          <li>개인: 신분증, 여권 사본, 인감증명서 (정회원 및 기명회원 각각 필요) / 개인사업자인 경우 사업자등록증 추가</li>
           <li>법인: 사업자등록증, 법인등기부등본, 법인인감증명서, 기명회원 2명의 신분증 및 여권 사본과 인감증명서</li>
           <li>공통서류: 입회신청서, 회원증서, 위임/동의서 (회원의 신고 대행 동의서 또는 위임장)</li>
         </ul>
@@ -3291,7 +3297,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   </div>
 </template>
 
-<div class="sec-break" aria-hidden="true"><i></i><span class="now">01 <b>Membership</b></span><i></i><span>Next · 02 <b>Prologue</b></span><i></i></div>
+<div class="sec-break" aria-hidden="true"><i></i><span class="now">01 <b>Membership</b></span><i></i><span>Next · 02 <b>Prologue</b></span><i></i></div>
 
 <!-- ══ INTRO ══ -->
 <section class="sec wrap" id="prologue">
@@ -3299,7 +3305,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <span class="ch-no">02</span>
     <div class="ch-meta">
       <span class="eyebrow">Prologue</span>
-      <span class="ch-label">후쿠이 · 이시카와로의 초대</span>
+      <span class="ch-label">후쿠이 · 이시카와로의 초대</span>
     </div>
   </div>
   <div class="statement rv">
@@ -3326,14 +3332,14 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   <div class="ch rv">
     <span class="ch-no">03</span>
     <div class="ch-meta">
-      <span class="eyebrow">Access · One Base, Many Journeys</span>
+      <span class="eyebrow">Access · One Base, Many Journeys</span>
       <span class="ch-label">고마츠공항 중심 동선</span>
     </div>
   </div>
   <div class="am-head rv">
     <h2>고마츠공항에서<br><em>하루가 시작됩니다</em></h2>
     <p>한국에서 직항 약 1시간 30분. 공항에서 루리코·하토리까지 약 25분,
-       호텔에서 야마시로 7분 · 후쿠이 국제 컨트리클럽 20분. 세 골프장과 온천 숙소가
+       호텔에서 야마시로 7분 · 후쿠이 국제 컨트리클럽 20분. 세 골프장과 온천 숙소가
        하루 동선 안에 이어집니다.</p>
   </div>
 
@@ -3349,7 +3355,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         </span>
       </div>
     </div>
-    <figcaption class="jp-note">이시카와현 고마츠 — 한국에서 직항으로 닿는 호쿠리쿠의 관문</figcaption>
+    <figcaption class="jp-note">이시카와현 고마츠 — 한국에서 직항으로 닿는 호쿠리쿠의 관문</figcaption>
   </figure>
 
   <div class="am-figure rv">
@@ -3360,15 +3366,15 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 
     <ul class="am-legend rv">
       <li><span class="am-lg am-lg-air"></span>인천 → 고마츠 직항 90분</li>
-      <li><span class="am-lg am-lg-golf"></span>공항 → 야마시로GC 25분 · 후쿠이국제CC 30분 · 와카사CC 120분</li>
-      <li><span class="am-lg am-lg-hotel"></span>야마시로GC → 온천 료칸 5분 · 후쿠이국제CC → 온천 료칸 20분</li>
+      <li><span class="am-lg am-lg-golf"></span>공항 → 야마시로GC 25분 · 후쿠이국제CC 30분 · 와카사CC 120분</li>
+      <li><span class="am-lg am-lg-hotel"></span>야마시로GC → 온천 료칸 5분 · 후쿠이국제CC → 온천 료칸 20분</li>
     </ul>
 
     <div class="am-times rv">
       <div><b>인천 → 고마츠</b><span>90분</span></div>
-      <div><b>공항 → 야마시로 GC</b><span>약 25분</span></div>
+      <div><b>공항 → 야마시로 GC</b><span>약 25분</span></div>
       <div><b>공항 → 후쿠이 국제</b><span>약 30분</span></div>
-      <div><b>공항 → 와카사 CC</b><span>약 120분</span></div>
+      <div><b>공항 → 와카사 CC</b><span>약 120분</span></div>
     </div>
   </div>
 </section>
@@ -3381,8 +3387,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="ch on-dark" style="margin-bottom:22px;padding-bottom:18px">
           <span class="ch-no">04</span>
           <div class="ch-meta">
-            <span class="eyebrow on-dark">Golf · 90 Holes</span>
-            <span class="ch-label">세 개의 골프장 · 하나의 멤버십</span>
+            <span class="eyebrow on-dark">Golf · 90 Holes</span>
+            <span class="ch-label">세 개의 골프장 · 하나의 멤버십</span>
           </div>
         </div>
         <h2>멤버십 하나로 누리는<br>세 개의 골프장</h2>
@@ -3424,14 +3430,14 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row" rowspan="2">야마시로</th><td>킹</td><td>18H / 6,987y / 파72</td><td>★★★☆☆</td><td>장타 · 초중급</td></tr>
-            <tr><td>퀸</td><td>18H / 6,848y / 파72</td><td>★★★★☆</td><td>전략 · 중상급</td></tr>
-            <tr><th scope="row" rowspan="3">후쿠이 국제</th><td>도진보</td><td>9H / 3,356y / 파36</td><td>★★★★☆</td><td>전략 · 중급</td></tr>
-            <tr><td>에치젠미사키</td><td>9H / 3,438y / 파36</td><td>★★★☆☆</td><td>장타 · 개방</td></tr>
-            <tr><td>구즈류</td><td>9H / 3,435y / 파36</td><td>★★★★★</td><td>상급 · 집중</td></tr>
-            <tr><th scope="row" rowspan="3">와카사</th><td>스이게츠코</td><td>9H / 파36</td><td>★★★☆☆</td><td>장타 · 초중급</td></tr>
-            <tr><td>스가코</td><td>9H / 파36</td><td>★★★★☆</td><td>전략 · 중상급</td></tr>
-            <tr><td>휴가코</td><td>9H / 파36</td><td>★★★★★</td><td>정밀 · 상급</td></tr>
+            <tr><th scope="row" rowspan="2">야마시로</th><td>킹</td><td>18H / 6,987y / 파72</td><td>★★★☆☆</td><td>장타 · 초중급</td></tr>
+            <tr><td>퀸</td><td>18H / 6,848y / 파72</td><td>★★★★☆</td><td>전략 · 중상급</td></tr>
+            <tr><th scope="row" rowspan="3">후쿠이 국제</th><td>도진보</td><td>9H / 3,356y / 파36</td><td>★★★★☆</td><td>전략 · 중급</td></tr>
+            <tr><td>에치젠미사키</td><td>9H / 3,438y / 파36</td><td>★★★☆☆</td><td>장타 · 개방</td></tr>
+            <tr><td>구즈류</td><td>9H / 3,435y / 파36</td><td>★★★★★</td><td>상급 · 집중</td></tr>
+            <tr><th scope="row" rowspan="3">와카사</th><td>스이게츠코</td><td>9H / 파36</td><td>★★★☆☆</td><td>장타 · 초중급</td></tr>
+            <tr><td>스가코</td><td>9H / 파36</td><td>★★★★☆</td><td>전략 · 중상급</td></tr>
+            <tr><td>휴가코</td><td>9H / 파36</td><td>★★★★★</td><td>정밀 · 상급</td></tr>
           </tbody>
         </table>
       </div>
@@ -3484,7 +3490,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
             “골프 여행 = 야마시로”라는 말을 만들어 낸 코스입니다. 106만 평 부지를 자연림이 감싸 여름에도 서늘합니다.</p>
           <dl class="meta">
             <div><dt>Opened</dt><dd>1995.10</dd></div>
-            <div><dt>Course</dt><dd>36H · Par 72/72</dd></div>
+            <div><dt>Course</dt><dd>36H · Par 72/72</dd></div>
             <div><dt>Designer</dt><dd>熊谷組 (Kumagaya Gumi)</dd></div>
             <div><dt>Area</dt><dd>350만 ㎡</dd></div>
             <div><dt>Airport</dt><dd>고마츠 30분</dd></div>
@@ -3499,8 +3505,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel show" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/ym_king2.webp" alt="킹 코스" srcset="images/ym_king2_m.webp 820w, images/ym_king2.webp 1920w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="1920" height="1179"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>18홀 / 6,987야드 / 파 72</td></tr>
-            <tr><th>코스 형태</th><td>원 웨이 원 라운드 스루 플레이 / 전체적으로 플랫한 구성</td></tr>
+            <tr><th>홀 구성</th><td>18홀 / 6,987야드 / 파 72</td></tr>
+            <tr><th>코스 형태</th><td>원 웨이 원 라운드 스루 플레이 / 전체적으로 플랫한 구성</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★☆☆</span> 초·중급자 적합 (백 티는 상급자도 고전)</td></tr>
             <tr><th>플레이 스타일</th><td>거리 우위 활용, 개방적 레이아웃</td></tr>
             <tr><th>추천 골퍼</th><td>장타자, 초·중급자 (백 티는 상급자)</td></tr>
@@ -3509,8 +3515,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/ym_queen.webp" alt="퀸 코스" srcset="images/ym_queen_m.webp 820w, images/ym_queen.webp 1400w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="1400" height="934"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>18홀 / 6,848야드 / 파 72</td></tr>
-            <tr><th>코스 형태</th><td>대부분의 홀이 나무로 둘러싸인 구성 / 페어웨이 플랫</td></tr>
+            <tr><th>홀 구성</th><td>18홀 / 6,848야드 / 파 72</td></tr>
+            <tr><th>코스 형태</th><td>대부분의 홀이 나무로 둘러싸인 구성 / 페어웨이 플랫</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★★☆</span> 중·상급자 적합, 하이그레이드 메인 코스</td></tr>
             <tr><th>플레이 스타일</th><td>방향성 &amp; 거리 조절 능력, 코스 매니지먼트가 핵심</td></tr>
             <tr><th>추천 골퍼</th><td>중·상급자, 전략형 골퍼</td></tr>
@@ -3553,7 +3559,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
             서로 각기 다른 테크닉이 필요합니다. 후쿠이현의 공식 대표 경기장으로 지역 대회를 꾸준히 개최합니다.</p>
           <dl class="meta">
             <div><dt>Opened</dt><dd>1974.10</dd></div>
-            <div><dt>Course</dt><dd>27H · Par 108</dd></div>
+            <div><dt>Course</dt><dd>27H · Par 108</dd></div>
             <div><dt>Yards</dt><dd>10,229 y</dd></div>
             <div><dt>Designer</dt><dd>宮沢長平 (Miyazawa Chouhei)</dd></div>
             <div><dt>Airport</dt><dd>고마츠 30분</dd></div>
@@ -3569,7 +3575,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel show" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/fk_tojinbo.webp" alt="도진보 코스" srcset="images/fk_tojinbo_m.webp 820w, images/fk_tojinbo.webp 680w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="680" height="510"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,356야드</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,356야드</td></tr>
             <tr><th>코스 형태</th><td>계곡과 숲을 따라 이어지는 전략형 코스</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★★☆</span> 정확성과 전략</td></tr>
             <tr><th>플레이 스타일</th><td>숲과 계곡 활용, 정확한 아이언 플레이가 중요</td></tr>
@@ -3579,7 +3585,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/fk_echizen.webp" alt="에치젠미사키 코스" srcset="images/fk_echizen_m.webp 820w, images/fk_echizen.webp 1400w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="1400" height="933"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,438야드</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,438야드</td></tr>
             <tr><th>코스 형태</th><td>넓은 페어웨이, 시원한 전개</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★☆☆</span> 비거리와 개방감</td></tr>
             <tr><th>플레이 스타일</th><td>넓은 페어웨이, 드라이버를 마음껏 활용</td></tr>
@@ -3589,7 +3595,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/fk_kuzuryu.webp" alt="구즈류 코스" srcset="images/fk_kuzuryu_m.webp 820w, images/fk_kuzuryu.webp 1400w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="1400" height="969"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,435야드</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36 / 3,435야드</td></tr>
             <tr><th>코스 형태</th><td>물을 활용한 전략적 홀 구성</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★★★</span> 멘털과 집중력</td></tr>
             <tr><th>플레이 스타일</th><td>워터 해저드 다수, 까다로운 숏홀, 코스 매니지먼트 필수</td></tr>
@@ -3633,7 +3639,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
             클럽하우스에 호텔이 병설되어 라운드와 숙박이 한자리에서 이어집니다.</p>
           <dl class="meta">
             <div><dt>Opened</dt><dd>1976.09</dd></div>
-            <div><dt>Course</dt><dd>27H · Par 108</dd></div>
+            <div><dt>Course</dt><dd>27H · Par 108</dd></div>
             <div><dt>Yards</dt><dd>10,225 y</dd></div>
             <div><dt>Designer</dt><dd>Arnold Palmer</dd></div>
             <div><dt>Stay</dt><dd>병설 호텔 11실</dd></div>
@@ -3649,7 +3655,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel show" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/wk_suigetsu.webp" alt="스이게츠코 코스" srcset="images/wk_suigetsu_m.webp 641w, images/wk_suigetsu.webp 641w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="641" height="481"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
             <tr><th>코스 형태</th><td>넓은 페어웨이, 장타형 구성</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★☆☆</span> 초·중급자 적합</td></tr>
             <tr><th>플레이 스타일</th><td>거리 우위 활용, 개방적 레이아웃</td></tr>
@@ -3659,7 +3665,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/wk_suga.webp" alt="스가코 코스" srcset="images/wk_suga_m.webp 641w, images/wk_suga.webp 641w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="641" height="481"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
             <tr><th>코스 형태</th><td>숲과 바위를 활용한 전략적 구성</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★★☆</span> 중·상급자 적합</td></tr>
             <tr><th>플레이 스타일</th><td>방향성 &amp; 거리 조절 능력, 코스 매니지먼트가 핵심</td></tr>
@@ -3669,7 +3675,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="panel" role="tabpanel">
           <figure class="rimg"><img loading="lazy" decoding="async" src="images/wk_hyuga.webp" alt="휴가코 코스" srcset="images/wk_hyuga_m.webp 820w, images/wk_hyuga.webp 1400w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw" width="1400" height="985"></figure>
           <table class="spec">
-            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
+            <tr><th>홀 구성</th><td>9홀 / 파 36</td></tr>
             <tr><th>코스 형태</th><td>기복 있는 지형, 정밀 플레이 요구</td></tr>
             <tr><th>난이도</th><td><span class="stars">★★★★★</span> 상급자 적합</td></tr>
             <tr><th>플레이 스타일</th><td>정확한 샷 선택과 높은 집중력이 핵심</td></tr>
@@ -3701,7 +3707,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <img loading="lazy" decoding="async" src="images/wk_g7.webp" alt="숲으로 둘러싸인 그린" width="900" height="600">
         <img loading="lazy" decoding="async" src="images/wk_g8.webp" alt="호수를 낀 코스 전경" width="900" height="507">
       </div></div><div class="galbar"><i></i></div></div></template>
-    <div class="endmark"><i></i><span>Next · 05 Stay</span><i></i></div>
+    <div class="endmark"><i></i><span>Next · 05 Stay</span><i></i></div>
   </div>
 </section>
 
@@ -3712,14 +3718,14 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="ch" style="margin-bottom:22px;padding-bottom:18px">
         <span class="ch-no">05</span>
         <div class="ch-meta">
-          <span class="eyebrow">Stay · Onsen Ryokan</span>
-          <span class="ch-label">야마시로 온천 · 와카사 리조트</span>
+          <span class="eyebrow">Stay · Onsen Ryokan</span>
+          <span class="ch-label">야마시로 온천 · 와카사 리조트</span>
         </div>
       </div>
       <h2>온천이 흐르는 시간</h2>
     </div>
-    <p class="lede r">라운드를 마친 오후, 뜨거운 온천물에 몸을 담그면 하루의 피로는<br>
-      흩어지고 오직 나를 위한 고요한 시간만 남습니다.<br>
+    <p class="lede r">라운드를 마친 오후, 뜨거운 온천물에 몸을 담그면<br>
+      하루의 피로는 흩어지고 오직 나를 위한 고요한 시간만 남습니다.<br>
       <b style="color:var(--brass);font-weight:400">숙소를 선택하시면 갤러리를 확인하실 수 있습니다.</b></p>
   </div>
 
@@ -3727,7 +3733,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <button type="button" class="card" data-panel="ruriko" onclick="return openPanel('ruriko'),false" aria-label="루리코 상세 보기">
       <span class="idx">01</span>
       <span class="tx">
-        <span class="jp">瑠璃光 · RURIKOH</span>
+        <span class="jp">瑠璃光 · RURIKOH</span>
         <h3>루리코</h3>
         <p>1,300년 역사의 야마시로 온천에 자리한 전통 료칸. 대욕장과 노천탕, 프라이빗 노천탕, 사우나를 갖추었습니다.</p>
         <span class="more">117 Rooms</span>
@@ -3738,7 +3744,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <button type="button" class="card" data-panel="hatori" onclick="return openPanel('hatori'),false" aria-label="하토리 상세 보기">
       <span class="idx">02</span>
       <span class="tx">
-        <span class="jp">葉渡莉 · HATORI</span>
+        <span class="jp">葉渡莉 · HATORI</span>
         <h3>하토리</h3>
         <p>노송나무와 돌로 지은 대욕장과 노천탕에서 미네랄이 풍부한 야마시로 온천수를 즐깁니다.</p>
         <span class="more">67 Rooms</span>
@@ -3774,7 +3780,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 <div class="sv">
   <div class="sv-hero">
     <img class="sv-img" loading="lazy" decoding="async" src="images/rk_main.webp" srcset="images/rk_main_m.webp 900w, images/rk_main.webp 1320w" sizes="(max-width:760px) 92vw, 60vw" width="1320" height="850" alt="">
-    <div class="sv-lead"><p class="sv-jp">瑠璃光 · RURIKOH</p><h3 class="sv-name">루리코</h3><p class="sv-desc">1,300년 역사의 야마시로 온천에 자리한 전통 료칸. 대욕장과 노천탕, 프라이빗 노천탕, 사우나를 갖추었습니다.</p><span class="sv-meta">117 Rooms</span></div>
+    <div class="sv-lead"><p class="sv-jp">瑠璃光 · RURIKOH</p><h3 class="sv-name">루리코</h3><p class="sv-desc">1,300년 역사의 야마시로 온천에 자리한 전통 료칸. 대욕장과 노천탕, 프라이빗 노천탕, 사우나를 갖추었습니다.</p><span class="sv-meta">117 Rooms</span></div>
   </div>
   <div class="sv-sec"><span class="sv-eyebrow">Gallery</span><h4 class="sv-h4">갤러리</h4></div>
   <div class="sv-grid sv-gal">
@@ -3799,7 +3805,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 <div class="sv">
   <div class="sv-hero">
     <img class="sv-img" loading="lazy" decoding="async" src="images/ht_main.webp" srcset="images/ht_main_m.webp 820w, images/ht_main.webp 1000w" sizes="(max-width:760px) 92vw, 60vw" width="1000" height="667" alt="">
-    <div class="sv-lead"><p class="sv-jp">葉渡莉 · HATORI</p><h3 class="sv-name">하토리</h3><p class="sv-desc">노송나무와 돌로 지은 대욕장과 노천탕에서 미네랄이 풍부한 야마시로 온천수를 즐깁니다.</p><span class="sv-meta">67 Rooms</span></div>
+    <div class="sv-lead"><p class="sv-jp">葉渡莉 · HATORI</p><h3 class="sv-name">하토리</h3><p class="sv-desc">노송나무와 돌로 지은 대욕장과 노천탕에서 미네랄이 풍부한 야마시로 온천수를 즐깁니다.</p><span class="sv-meta">67 Rooms</span></div>
   </div>
   <div class="sv-sec"><span class="sv-eyebrow">Gallery</span><h4 class="sv-h4">갤러리</h4></div>
   <div class="sv-grid sv-gal">
@@ -3857,7 +3863,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 </div>
 </template>
 
-<div class="endmark"><i></i><span>Next · 06 Experience</span><i></i></div>
+<div class="endmark"><i></i><span>Next · 06 Experience</span><i></i></div>
 </section>
 
 <!-- ══ EXPERIENCE ══ -->
@@ -3868,8 +3874,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <div class="ch on-dark" style="margin-bottom:22px;padding-bottom:18px">
           <span class="ch-no">06</span>
           <div class="ch-meta">
-            <span class="eyebrow on-dark">Experience · Fukui</span>
-            <span class="ch-label">체험 · 볼거리 · 미식</span>
+            <span class="eyebrow on-dark">Experience · Fukui</span>
+            <span class="ch-label">체험 · 볼거리 · 미식</span>
           </div>
         </div>
         <h2>채워지는 <em>휴식</em>의 하루</h2>
@@ -3884,7 +3890,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="cap">
         <span class="eyebrow on-dark" style="margin-bottom:12px">Onsen Pilgrimage</span>
         <h3>1,300년의 온천 마을을 걷다</h3>
-        <p>야마시로 · 야마나카 · 카타야마즈. 전용 패스 한 장으로 서로 다른 매력을 가진 세 온천 마을의
+        <p>야마시로 · 야마나카 · 카타야마즈. 전용 패스 한 장으로 서로 다른 매력을 가진 세 온천 마을의
           공동 욕장과 주요 시설을 하루 안에 둘러봅니다. 역사, 자연, 호수라는 각기 다른 표정을 <span class="nowrap">만납니다.</span></p>
       </div>
     </div>
@@ -3895,7 +3901,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <img loading="lazy" decoding="async" src="images/onsengai4.webp" alt="야마시로 온천 마을 풍경" width="1200" height="573" srcset="images/onsengai4_m.webp 820w, images/onsengai4.webp 1200w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw">
     </div></div><div class="galbar"><i></i></div></div>
 
-    <div class="subhead" style="margin-top:clamp(50px,6vw,84px)"><span>Programs · Sights · Dining</span><h4>체험 · 볼거리 · 미식</h4></div>
+    <div class="subhead" style="margin-top:clamp(50px,6vw,84px)"><span>Programs · Sights · Dining</span><h4>체험 · 볼거리 · 미식</h4></div>
     <p class="lede" style="margin-bottom:4px">좌우로 넘기며 살펴보시고, 사진을 선택하시면 상세 내용이 열립니다.</p>
     <div class="galwrap xcar" data-gal>
       <div class="galhead"><span class="galcount"></span><button class="galnav prev" type="button" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button><button class="galnav next" type="button" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -3906,8 +3912,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">01</span>
           <span class="xg">Onsen Pilgrimage</span>
           <strong>온천 순례</strong>
-          <span class="xd">야마시로 · 야마나카 · 카타야마즈. 전용 패스 한 장으로 세 온천 마을의 공동 욕장과
-            주요 …</span>
+          <span class="xd">전용 패스 한 장으로 세 온천 마을의 공동 욕장과 주요 시설을 하루 안에 둘러봅니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="x1" onclick="return openX('x1'),false" aria-label="사케 페어링 체험 상세 보기">
@@ -3916,8 +3921,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">02</span>
           <span class="xg">Sake Pairing</span>
           <strong>사케 페어링 체험</strong>
-          <span class="xd">사케 소믈리에(기키자케시) 자격을 가진 아와라 온천 료칸의 여주인이 진행하는 워크숍.
-            개성이 …</span>
+          <span class="xd">사케 소믈리에(기키자케시) 자격을 가진 아와라 온천 료칸의 여주인이 진행하는 워크숍.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="x2" onclick="return openX('x2'),false" aria-label="온천 전통 예능 상세 보기">
@@ -3926,8 +3930,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">03</span>
           <span class="xg">Traditional Arts</span>
           <strong>온천 전통 예능</strong>
-          <span class="xd">전통예능관에서 현역 게이샤의 춤과 노래를 감상하고, 다이코(북) 체험과 전통 놀이에 직접 참여합니다.
-       …</span>
+          <span class="xd">전통예능관에서 현역 게이샤의 춤과 노래를 감상하고, 다이코(북) 체험과 전통 놀이에 직접 참여합니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="x3" onclick="return openX('x3'),false" aria-label="도진보 해안 절벽 상세 보기">
@@ -3936,8 +3939,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">04</span>
           <span class="xg">Tojinbo</span>
           <strong>도진보 해안 절벽</strong>
-          <span class="xd">약 1km에 걸쳐 이어지는 주상절리 절벽, 최고 높이 25m. 일본 천연기념물로 지정된 후쿠이의 대표 명소로,
-  …</span>
+          <span class="xd">약 1km에 걸쳐 이어지는 주상절리 절벽, 최고 높이 25m. 일본 천연기념물로 지정된 후쿠이의 대표 명소.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="x4" onclick="return openX('x4'),false" aria-label="미야다니 석절장 터 상세 보기">
@@ -3946,8 +3948,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">05</span>
           <span class="xg">Miyatani Quarry</span>
           <strong>미야다니 석절장 터</strong>
-          <span class="xd">메이지 시대부터 미야다니석을 캐던 옛 채석장. 좁은 터널을 지나면 거대한 암벽과 에메랄드빛 연못이
-         …</span>
+          <span class="xd">메이지 시대부터 미야다니석을 캐던 옛 채석장. 영화와 웨딩 촬영지로도 쓰이는 숨은 명소입니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="x5" onclick="return openX('x5'),false" aria-label="후쿠이 포장마차 거리 상세 보기">
@@ -3956,8 +3957,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">06</span>
           <span class="xg">Yatai Street</span>
           <strong>후쿠이 포장마차 거리</strong>
-          <span class="xd">유카타 차림으로 걸어 들어가는 작은 골목. 관광객보다 현지 주민이 더 자주 찾는 곳으로,
-            주인…</span>
+          <span class="xd">유카타 차림으로 걸어 들어가는 작은 골목. 관광객보다 현지 주민이 더 자주 찾는 곳입니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="d0" onclick="return openX('d0'),false" aria-label="에치젠 게 상세 보기">
@@ -3966,7 +3966,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">07</span>
           <span class="xg">Dining</span>
           <strong>에치젠 게</strong>
-          <span class="xd">동해의 차가운 바다가 길러낸 겨울 브랜드 게. 깊은 감칠맛과 섬세한 단맛으로 료칸의 계절 한정 별미로 오릅니다.…</span>
+          <span class="xd">동해의 차가운 바다가 길러낸 겨울 브랜드 게. 깊은 감칠맛과 섬세한 단맛으로 료칸의 계절 한정 별미로 오릅니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="d1" onclick="return openX('d1'),false" aria-label="에치젠 오로시 소바 상세 보기">
@@ -3975,7 +3975,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">08</span>
           <span class="xg">Dining</span>
           <strong>에치젠 오로시 소바</strong>
-          <span class="xd">메밀의 고소함과 매콤한 무즙이 만나는 향토 소바. 차갑게 즐기는 방식이 후쿠이 사람들의 일상입니다.…</span>
+          <span class="xd">메밀의 고소함과 매콤한 무즙이 만나는 향토 소바. 차갑게 즐기는 방식이 후쿠이 사람들의 일상입니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="d2" onclick="return openX('d2'),false" aria-label="와카사 소고기 상세 보기">
@@ -3984,7 +3984,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">09</span>
           <span class="xg">Dining</span>
           <strong>와카사 소고기</strong>
-          <span class="xd">섬세한 마블링과 부드러운 식감의 지역 브랜드 육류. 가이세키와 철판구이의 주인공으로 오릅니다.…</span>
+          <span class="xd">섬세한 마블링과 부드러운 식감의 지역 브랜드 육류. 가이세키와 철판구이의 주인공으로 오릅니다.</span>
         </span>
       </button>
       <button type="button" class="xslide" data-xc="d3" onclick="return openX('d3'),false" aria-label="후쿠이 지역 사케 상세 보기">
@@ -3993,30 +3993,30 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="xn">10</span>
           <span class="xg">Dining</span>
           <strong>후쿠이 지역 사케</strong>
-          <span class="xd">깨끗한 물과 지역 쌀로 빚은 명주. 양조장마다 다른 개성을 해산물 · 향토 요리와 맞춰 즐깁니다.…</span>
+          <span class="xd">깨끗한 물과 지역 쌀로 빚은 명주. 양조장마다 다른 개성을 해산물 · 향토 요리와 맞춰 즐깁니다.</span>
         </span>
       </button>
       </div></div>
       <div class="galbar"><i></i></div>
     </div>
 
-<template class="xtpl" data-xc="x0"><figure class="xfig"><img loading="lazy" decoding="async" src="images/onsen.webp" alt="온천 순례"><figcaption><span class="tag">Onsen Pilgrimage</span><h3>온천 순례</h3><p>야마시로 · 야마나카 · 카타야마즈. 전용 패스 한 장으로 세 온천 마을의 공동 욕장과
+<template class="xtpl" data-xc="x0"><figure class="xfig"><img loading="lazy" decoding="async" src="images/onsen.webp" alt="온천 순례"><figcaption><span class="tag">Onsen Pilgrimage</span><h3>온천 순례</h3><p>야마시로 · 야마나카 · 카타야마즈. 전용 패스 한 장으로 세 온천 마을의 공동 욕장과
             주요 시설을 하루 안에 둘러봅니다.</p></figcaption></figure></template>
 <template class="xtpl" data-xc="x1"><figure class="xfig"><img loading="lazy" decoding="async" src="images/sake.webp" alt="사케 페어링 체험"><figcaption><span class="tag">Sake Pairing</span><h3>사케 페어링 체험</h3><p>사케 소믈리에(기키자케시) 자격을 가진 아와라 온천 료칸의 여주인이 진행하는 워크숍.
             개성이 다른 지역 사케 4종을 향토 안주와 맞춰 시음하고, 이곳에서만 맛볼 수 있는
             스파클링 사케 「오카미의 AWA」를 웰컴 드링크로 만납니다.</p></figcaption></figure></template>
 <template class="xtpl" data-xc="x2"><figure class="xfig"><img loading="lazy" decoding="async" src="images/geisha.webp" alt="온천 전통 예능"><figcaption><span class="tag">Traditional Arts</span><h3>온천 전통 예능</h3><p>전통예능관에서 현역 게이샤의 춤과 노래를 감상하고, 다이코(북) 체험과 전통 놀이에 직접 참여합니다.
-            정통 기모노와 전통 화장을 갖추는 마이코 · 게이샤 변신 프로그램도 준비되어 있습니다.</p></figcaption></figure></template>
+            정통 기모노와 전통 화장을 갖추는 마이코 · 게이샤 변신 프로그램도 준비되어 있습니다.</p></figcaption></figure></template>
 <template class="xtpl" data-xc="x3"><figure class="xfig"><img loading="lazy" decoding="async" src="images/tojinbo.webp" alt="도진보 해안 절벽"><figcaption><span class="tag">Tojinbo</span><h3>도진보 해안 절벽</h3><p>약 1km에 걸쳐 이어지는 주상절리 절벽, 최고 높이 25m. 일본 천연기념물로 지정된 후쿠이의 대표 명소로,
-            유람선에서 올려다보는 기암과 절벽 위에서 맞는 동해 낙조가 손꼽힙니다.</p><p>후쿠이 국제CC 20분 · 야마시로GC 50분 · 루리코/하토리 40분</p></figcaption></figure></template>
+            유람선에서 올려다보는 기암과 절벽 위에서 맞는 동해 낙조가 손꼽힙니다.</p><p>후쿠이 국제CC 20분 · 야마시로GC 50분 · 루리코/하토리 40분</p></figcaption></figure></template>
 <template class="xtpl" data-xc="x4"><figure class="xfig"><img loading="lazy" decoding="async" src="images/miyatani.webp" alt="미야다니 석절장 터"><figcaption><span class="tag">Miyatani Quarry</span><h3>미야다니 석절장 터</h3><p>메이지 시대부터 미야다니석을 캐던 옛 채석장. 좁은 터널을 지나면 거대한 암벽과 에메랄드빛 연못이
-            나타나 ‘후쿠이의 라퓨타’로 불립니다. 영화와 웨딩 촬영지로도 쓰이는 숨은 명소입니다.</p><p>후쿠이 국제CC 4분 · 야마시로GC 30분 · 루리코/하토리 20분</p></figcaption></figure></template>
+            나타나 ‘후쿠이의 라퓨타’로 불립니다. 영화와 웨딩 촬영지로도 쓰이는 숨은 명소입니다.</p><p>후쿠이 국제CC 4분 · 야마시로GC 30분 · 루리코/하토리 20분</p></figcaption></figure></template>
 <template class="xtpl" data-xc="x5"><figure class="xfig"><img loading="lazy" decoding="async" src="images/yataimura.webp" alt="후쿠이 포장마차 거리" srcset="images/yataimura_m.webp 820w, images/yataimura.webp 1280w" sizes="(max-width:720px) 92vw, 46vw"><figcaption><span class="tag">Yatai Street</span><h3>후쿠이 포장마차 거리</h3><p>유카타 차림으로 걸어 들어가는 작은 골목. 관광객보다 현지 주민이 더 자주 찾는 곳으로,
-            주인과 이야기를 나누며 향토 음식과 지역 사케를 즐기는 일본의 평범한 밤을 경험합니다.</p><p>후쿠이역 인근 · 후쿠이 국제CC 35분 · 루리코/하토리 45분</p></figcaption></figure></template>
+            주인과 이야기를 나누며 향토 음식과 지역 사케를 즐기는 일본의 평범한 밤을 경험합니다.</p><p>후쿠이역 인근 · 후쿠이 국제CC 35분 · 루리코/하토리 45분</p></figcaption></figure></template>
 <template class="xtpl" data-xc="d0"><figure class="xfig"><img loading="lazy" decoding="async" src="images/crab.webp" alt="에치젠 게"><figcaption><span class="tag">Dining</span><h3>에치젠 게</h3><p>동해의 차가운 바다가 길러낸 겨울 브랜드 게. 깊은 감칠맛과 섬세한 단맛으로 료칸의 계절 한정 별미로 오릅니다.</p></figcaption></figure></template>
 <template class="xtpl" data-xc="d1"><figure class="xfig"><img loading="lazy" decoding="async" src="images/soba.webp" alt="에치젠 오로시 소바" srcset="images/soba_m.webp 820w, images/soba.webp 1279w" sizes="(max-width:720px) 92vw, 46vw"><figcaption><span class="tag">Dining</span><h3>에치젠 오로시 소바</h3><p>메밀의 고소함과 매콤한 무즙이 만나는 향토 소바. 차갑게 즐기는 방식이 후쿠이 사람들의 일상입니다.</p></figcaption></figure></template>
 <template class="xtpl" data-xc="d2"><figure class="xfig"><img loading="lazy" decoding="async" src="images/beef.webp" alt="와카사 소고기"><figcaption><span class="tag">Dining</span><h3>와카사 소고기</h3><p>섬세한 마블링과 부드러운 식감의 지역 브랜드 육류. 가이세키와 철판구이의 주인공으로 오릅니다.</p></figcaption></figure></template>
-<template class="xtpl" data-xc="d3"><figure class="xfig"><img loading="lazy" decoding="async" src="images/sakebottle.webp" alt="후쿠이 지역 사케"><figcaption><span class="tag">Dining</span><h3>후쿠이 지역 사케</h3><p>깨끗한 물과 지역 쌀로 빚은 명주. 양조장마다 다른 개성을 해산물 · 향토 요리와 맞춰 즐깁니다.</p></figcaption></figure></template>
+<template class="xtpl" data-xc="d3"><figure class="xfig"><img loading="lazy" decoding="async" src="images/sakebottle.webp" alt="후쿠이 지역 사케"><figcaption><span class="tag">Dining</span><h3>후쿠이 지역 사케</h3><p>깨끗한 물과 지역 쌀로 빚은 명주. 양조장마다 다른 개성을 해산물 · 향토 요리와 맞춰 즐깁니다.</p></figcaption></figure></template>
 </section>
 
 <!-- ══ BY HKI ══ -->
@@ -4024,7 +4024,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   <div class="ch rv">
     <span class="ch-no">07</span>
     <div class="ch-meta">
-      <span class="eyebrow">By HKI · 한국산업양행</span>
+      <span class="eyebrow">By HKI · 한국산업양행</span>
       <span class="ch-label">글로벌 골프 운영</span>
     </div>
   </div>
@@ -4147,27 +4147,27 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="fld">
         <span class="lab" id="iInterestLab" style="display:block;font-size:11.5px;letter-spacing:.06em;color:var(--moss);margin-bottom:8px">관심 멤버십 <b style="color:var(--brass);font-weight:400">*</b></span>
         <div class="ichips" role="radiogroup" aria-labelledby="iInterestLab">
-          <label class="ichip"><input type="radio" name="관심사항" value="브론즈 멤버십" required><span>브론즈 · 1,080만원</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="실버 멤버십"><span>실버 · 2,280만원</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="골드 멤버십"><span>골드 · 3,680만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="브론즈 멤버십" required><span>브론즈 · 1,080만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="실버 멤버십"><span>실버 · 2,280만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="골드 멤버십"><span>골드 · 3,680만원</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="등급 비교"><span>등급 비교 상담</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="법인 멤버십"><span>법인 멤버십</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="회원 요금 · 혜택 문의"><span>회원 요금 · 혜택</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="양도 · 명의변경"><span>양도 · 명의변경</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="회원 요금 · 혜택 문의"><span>회원 요금 · 혜택</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="양도 · 명의변경"><span>양도 · 명의변경</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="기타 문의"><span>기타 문의</span></label>
         </div>
       </div>
       <div class="fld"><label for="iRegion">거주 지역</label>
         <select id="iRegion" name="지역">
-          <option value="">선택</option><option>서울</option><option>경기 · 인천</option>
-          <option>충청 · 대전</option><option>영남 · 부산 · 대구</option>
-          <option>호남 · 광주</option><option>강원 · 제주</option><option>해외</option>
+          <option value="">선택</option><option>서울</option><option>경기 · 인천</option>
+          <option>충청 · 대전</option><option>영남 · 부산 · 대구</option>
+          <option>호남 · 광주</option><option>강원 · 제주</option><option>해외</option>
         </select></div>
       <div class="fld"><label for="iMsg">문의 내용</label>
         <textarea id="iMsg" name="문의내용" maxlength="1000" placeholder="희망 일정, 인원, 궁금한 점을 자유롭게 남겨 주세요."></textarea></div>
 
       <label class="agree"><input type="checkbox" id="iAgree" name="개인정보동의" value="동의" required>
-        <span>상담 진행을 위한 <em>개인정보 수집 · 이용에 동의</em>합니다. 수집 항목은 성함 · 연락처 · 이메일이며,
+        <span>상담 진행을 위한 <em>개인정보 수집 · 이용에 동의</em>합니다. 수집 항목은 성함 · 연락처 · 이메일이며,
         상담 종료 후 3년간 보관 후 파기합니다. 동의를 거부하실 수 있으나 상담 진행이 어렵습니다.</span></label>
 
       <button class="go" id="iSend" type="submit">상담 신청하기</button>
