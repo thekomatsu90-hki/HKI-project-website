@@ -732,7 +732,7 @@ header.hide{transform:translateY(-102%)}
   display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .ms-product .ms-bh h3{font-size:clamp(24px,2.4vw,34px);font-weight:200;letter-spacing:-.03em}
 
-.ms-tiers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px);margin-bottom:clamp(28px,3.5vw,44px)}
+.ms-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-bottom:clamp(28px,3.5vw,44px)}
 .ms-tier{position:relative;padding:clamp(30px,3.4vw,48px) clamp(24px,2.6vw,40px);
   background:linear-gradient(160deg,#F7F4EC 0%,#EBE6DA 100%);
   border:1px solid rgba(165,133,74,.38);overflow:hidden;isolation:isolate;cursor:default}
@@ -770,12 +770,14 @@ header.hide{transform:translateY(-102%)}
   border:1px solid rgba(165,133,74,.32);background:rgba(165,133,74,.1);
   font-size:13px;color:#2F3A32;letter-spacing:.02em}
 .ms-tier.gold .ms-tier-pts{border-color:rgba(201,174,121,.36);background:rgba(201,174,121,.12);color:rgba(255,255,255,.88)}
-@media(max-width:720px){.ms-tiers{grid-template-columns:1fr}}
+@media(max-width:980px){.ms-tiers{grid-template-columns:1fr}}
 
 .ms-tabs{display:none}
 .ms-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:0;
   border:1px solid rgba(165,133,74,.28);background:#F7F4EC}
 .ms-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.ms-table.mem-cmp{min-width:720px}
+.ms-table.mem-cmp thead th:nth-child(4){font-family:var(--lat);letter-spacing:.14em}
 .ms-table th,.ms-table td{text-align:left;padding:15px 18px;border-bottom:1px solid rgba(14,18,14,.12);vertical-align:top;line-height:1.7}
 .ms-table thead th{background:var(--ink);color:#fff;font-weight:400;letter-spacing:.06em;border-bottom-color:var(--ink)}
 .ms-table thead th:nth-child(2),.ms-table thead th:nth-child(3){font-family:var(--lat);letter-spacing:.14em}
@@ -2787,7 +2789,7 @@ img{max-width:100%}
     panel.classList.add('lt','ms-detail','open');
     panel.querySelector('.dhead .no').textContent='01';
     panel.querySelector('.dhead .tt').textContent='멤버십 안내';
-    panel.querySelector('.dhead .mt').textContent='Silver · Gold';
+    panel.querySelector('.dhead .mt').textContent='Bronze · Silver · Gold';
     var dnav=panel.querySelector('.dnav'); if(dnav) dnav.style.display='none';
     panel.querySelector('.sheet').scrollTop=0;
     document.body.classList.add('panel-open');
@@ -2934,9 +2936,9 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   <nav class="gnb">
     <span class="gi"><a href="#membership">MEMBERSHIP</a>
       <div class="dd">
-        <a href="#membership">입회안내 <em>포인트 · 혜택 · 전용 앱</em></a>
-        <a href="#membership" data-ms-open>등급 · 구비서류 <em>실버 · 골드</em></a>
-        <a href="#membership" data-open="inquiry">상담신청 <em>1899-0721</em></a>
+        <a href="#membership">입회안내 <em>회원 요금 · 혜택 · 전용 앱</em></a>
+        <a href="#membership" data-ms-open>등급 · 구비서류 <em>브론즈 · 실버 · 골드</em></a>
+        <a href="#membership" data-open="inquiry">상담신청 <em>02-2051-1243</em></a>
       </div></span>
     <span class="gi"><a href="#access">LOCATION</a>
       <div class="dd">
@@ -2965,7 +2967,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <span class="gi"><a href="#hki">BY HKI</a></span>
   </nav>
   <div class="hd-cta">
-    <span class="tel">1899-0721</span>
+    <span class="tel">02-2051-1243</span>
     <a class="btn-line" href="#membership" data-open="inquiry">상담신청</a>
     <button class="menubtn" id="bg" aria-label="전체 메뉴 열기" aria-expanded="false">
       <span class="bars"><i></i><i></i></span>MENU</button>
@@ -2980,7 +2982,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <button class="x" id="mx" type="button"><span>×</span>CLOSE</button>
     <div class="mega-lead">
       <button type="button" class="rcta" data-open="inquiry" style="border:0;cursor:pointer;width:100%">평생 멤버십 상담신청</button>
-      <div class="row mega-lead-tel"><span>입회문의</span><b>1899-0721</b></div>
+      <div class="row mega-lead-tel"><span>입회문의</span><b>02-2051-1243</b></div>
     </div>
     <div class="mgrid" style="margin-top:clamp(20px,3vw,40px)">
       <div class="cat">
@@ -3020,7 +3022,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   </div>
   <div class="right">
     <button class="rcta" data-open="inquiry" style="border:0;cursor:pointer;width:100%">평생 멤버십 상담신청</button>
-    <div class="row" style="margin-top:26px"><span>입회문의</span><b>1899-0721</b></div>
+    <div class="row" style="margin-top:26px"><span>입회문의</span><b>02-2051-1243</b></div>
     <nav>
       <a href="#news">예약 및 취소 안내</a>
       <a href="#news">멤버십 양도 · 명의변경</a>
@@ -3079,7 +3081,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <span class="ch-no">01</span>
         <div class="ch-meta">
           <span class="eyebrow" style="margin:0">Membership · Komatsu 90</span>
-          <span class="ch-label">실버 · 골드 · 평생 멤버십</span>
+          <span class="ch-label">브론즈 · 실버 · 골드 · 평생 회원권</span>
         </div>
       </div>
       <h2>가장 특별한 라운드를,<br><em>하나의 멤버십</em>으로</h2>
@@ -3096,8 +3098,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <div class="ms-differs rv">
       <article>
         <span class="n">01</span>
-        <h4>포인트 사용 구조가 다릅니다</h4>
-        <p>포인트 선순환 시스템으로 소진을 늦추고 실질 회비를 낮춥니다. 입회 시 실버 90만 · 골드 150만 포인트 지급(1pt=1엔). 투어 요금은 포인트 전액 · 현금+포인트 복합 · 현금 전액 결제가 가능하며, 모바일 선결제(현금) 금액 중 골프 요금의 10%가 적립됩니다.</p>
+        <h4>회원 요금이 다릅니다</h4>
+        <p>골프 + 숙박 + 조식을 하나의 회원 요금으로 이용합니다. 비즈니스 호텔 · 와카사 CC 리조트는 주중 15,000엔 / 주말 16,000엔, 온천 료칸(루리코 · 하토리)은 주중 20,000엔 / 주말 21,000엔입니다. 18홀 그린피, 카트비, 2인 1실 숙박, 조식이 포함됩니다.</p>
       </article>
       <article>
         <span class="n">02</span>
@@ -3118,13 +3120,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 
     <div class="ms-teaser rv">
       <div class="ms-teaser-copy">
-        <h3>입회금 · 포인트 · 구비서류까지<br>자세히 안내합니다</h3>
-        <p>실버 · 골드 등급, 포인트 선순환, 회원 전용 앱과 입회 절차를 한곳에서 확인하세요.</p>
+        <h3>입회금 · 회원 요금 · 구비서류까지<br>자세히 안내합니다</h3>
+        <p>브론즈 · 실버 · 골드 등급, 회원 요금, 회원 전용 앱과 입회 절차를 한곳에서 확인하세요.</p>
       </div>
       <div class="ms-teaser-actions">
         <button type="button" class="btn-solid" data-ms-open style="border:0;cursor:pointer;font-family:var(--lat)">멤버십 알아보기</button>
         <button type="button" class="btn-line ms-inq" data-open="inquiry" style="cursor:pointer;font-family:var(--lat);color:var(--ink);border-color:rgba(14,18,14,.35)">상담신청</button>
-        <span class="tel"><em>입회문의</em>1899-0721</span>
+        <span class="tel"><em>입회문의</em>02-2051-1243</span>
       </div>
     </div>
   </div>
@@ -3138,17 +3140,28 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     </div>
     <div class="ms-tiers">
       <article class="ms-tier">
+        <span class="ms-mark" aria-hidden="true">B</span>
+        <div class="ms-tier-top"><span class="ms-tier-lab">Bronze</span></div>
+        <h4>브론즈</h4>
+        <p class="ms-price">1,080<small>만원</small></p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 1인 + 동반 1인 (최대 2인)</p>
+        <ul class="ms-tier-list">
+          <li>무기명 위임 연 1회</li>
+          <li>90홀 통합 이용</li>
+        </ul>
+        <button type="button" class="btn-line" data-open="inquiry" data-interest="브론즈 멤버십" data-dclose
+          style="margin-top:18px;cursor:pointer;font-family:var(--lat);color:var(--ink);border-color:rgba(14,18,14,.35);position:relative;z-index:2">브론즈로 상담신청</button>
+      </article>
+      <article class="ms-tier">
         <span class="ms-mark" aria-hidden="true">S</span>
         <div class="ms-tier-top"><span class="ms-tier-lab">Silver</span></div>
         <h4>실버</h4>
-        <p class="ms-price">3,000<small>만원</small></p>
-        <p class="ms-tier-meta">평생 멤버십 · 기명 2 + 동반 3</p>
+        <p class="ms-price">2,280<small>만원</small></p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 3인 (최대 4명)</p>
         <ul class="ms-tier-list">
-          <li>연 2회 위임 가능</li>
+          <li>무기명 위임 연 2회</li>
           <li>90홀 통합 이용</li>
-          <li>※ 모바일 선결제(현금) 금액 중 골프 요금의 10% 적립</li>
         </ul>
-        <p class="ms-tier-pts">입회 포인트 90만 포인트 지급 (1pt=1엔)</p>
         <button type="button" class="btn-line" data-open="inquiry" data-interest="실버 멤버십" data-dclose
           style="margin-top:18px;cursor:pointer;font-family:var(--lat);color:var(--ink);border-color:rgba(14,18,14,.35);position:relative;z-index:2">실버로 상담신청</button>
       </article>
@@ -3159,14 +3172,12 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
           <span class="ms-badge">Recommended</span>
         </div>
         <h4>골드</h4>
-        <p class="ms-price">4,800<small>만원</small></p>
-        <p class="ms-tier-meta">평생 멤버십 · 기명 2 + 동반 7</p>
+        <p class="ms-price">3,680<small>만원</small></p>
+        <p class="ms-tier-meta">평생 회원권 · 회원 2인 + 동반 7인 (최대 8명)</p>
         <ul class="ms-tier-list">
-          <li>연 3회 위임 가능</li>
+          <li>무기명 위임 연 5회</li>
           <li>90홀 통합 이용</li>
-          <li>※ 모바일 선결제(현금) 금액 중 골프 요금의 10% 적립</li>
         </ul>
-        <p class="ms-tier-pts">입회 포인트 150만 포인트 지급 (1pt=1엔)</p>
         <button type="button" class="btn-solid" data-open="inquiry" data-interest="골드 멤버십" data-dclose
           style="margin-top:18px;border:0;cursor:pointer;font-family:var(--lat);position:relative;z-index:2;background:var(--brass-l);color:var(--ink)">골드로 상담신청</button>
       </article>
@@ -3190,10 +3201,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <span class="eyebrow" style="margin:0">Compare</span>
     </div>
     <div class="ms-table-wrap">
-      <table class="ms-table">
+      <table class="ms-table mem-cmp">
         <thead>
           <tr>
             <th scope="col">구분</th>
+            <th scope="col">BRONZE</th>
             <th scope="col">SILVER</th>
             <th scope="col">GOLD</th>
           </tr>
@@ -3201,59 +3213,53 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <tbody>
           <tr>
             <th scope="row">입회금</th>
-            <td>3,000만원</td>
-            <td>4,800만원</td>
+            <td>1,080만원</td>
+            <td>2,280만원</td>
+            <td>3,680만원</td>
           </tr>
           <tr>
             <th scope="row">회원구성</th>
-            <td>기명 2 + 동반 3</td>
-            <td>기명 2 + 동반 7</td>
+            <td>회원 1인 + 동반 1인<br>(최대 2인)</td>
+            <td>회원 2인 + 동반 3인<br>(최대 4명)</td>
+            <td>회원 2인 + 동반 7인<br>(최대 8명)</td>
           </tr>
           <tr>
-            <th scope="row">지급 포인트</th>
-            <td>90만 pt (1pt=1엔)</td>
-            <td>150만 pt (1pt=1엔)</td>
-          </tr>
-          <tr>
-            <th scope="row">위임</th>
+            <th scope="row">무기명 위임</th>
+            <td>연 1회</td>
             <td>연 2회</td>
-            <td>연 3회</td>
+            <td>연 5회</td>
           </tr>
           <tr>
-            <th scope="row">회원요금<br><small style="color:var(--moss);font-size:12px">기명회원 및 동반인</small></th>
-            <td>루리코 · 하토리 호텔 주중/주말 20,000엔<br>와카사 CC 호텔 주중/주말 20,000엔</td>
-            <td>동일</td>
+            <th scope="row">기간</th>
+            <td colspan="3">평생 회원권 (양도 가능)</td>
+          </tr>
+          <tr>
+            <th scope="row">회원요금</th>
+            <td colspan="3"><b>기본</b> — 비즈니스 호텔 · 와카사 CC 리조트 (골프 + 숙박 + 조식)<br>주중 15,000엔 / 주말 16,000엔<br><b>온천 료칸</b> — 루리코 · 하토리 (골프 + 숙박 + 조식)<br>주중 20,000엔 / 주말 21,000엔</td>
           </tr>
           <tr>
             <th scope="row">포함사항</th>
-            <td>2인 1실 숙박 · 조식 · 중식(￥1,000/인/식까지 지원되며, 초과 요금은 현장 결제) · 그린피 · 카트비 · 클럽 락커 · 사우나 · 호텔 온천<br>와카사 CC는 조·중·석식 포함</td>
-            <td>동일</td>
+            <td colspan="3">18홀 그린피 · 카트비 · 2인 1실 숙박 · 조식 · 락커 · 사우나</td>
+          </tr>
+          <tr>
+            <th scope="row">불포함사항</th>
+            <td colspan="3">왕복 항공권 · 왕복 송영비 · 여행자 보험 · 2인 플레이 차지 · 싱글 룸업 차지 · 객실 업그레이드 · 개별 이동비용 · 추가 라운드 · 중식 · 석식 · 료칸 온천 입욕세(1일 150엔/인/박) 등</td>
           </tr>
           <tr>
             <th scope="row">적용코스</th>
-            <td>총 90홀 — 야마시로 GC 36홀 · 후쿠이 국제 CC 27홀 · 와카사 CC 27홀</td>
-            <td>동일</td>
-          </tr>
-          <tr>
-            <th scope="row">멤버 혜택</th>
-            <td>모바일 선결제(현금) 금액 중 골프 요금의 10% 적립 · 평생 멤버십 · 연 2회 위임 가능</td>
-            <td>모바일 선결제(현금) 금액 중 골프 요금의 10% 적립 · 평생 멤버십 · 연 3회 위임 가능</td>
+            <td colspan="3">총 90홀 — 야마시로 GC 36홀 · 후쿠이 국제 CC 27홀 · 와카사 CC 27홀</td>
           </tr>
           <tr>
             <th scope="row">기타</th>
-            <td colspan="2">추가 9홀 주중/주말 4,000엔 · 3인 플레이 추가요금 없음 · 양도·양수 2회 가능 (명의개서료 80만원)</td>
+            <td colspan="3">추가 9홀 주중/주말 4,000엔 · 3인 플레이 추가요금 없음 · 양도·양수 2회 가능 (명의개서료 80만원)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <ul class="ms-notes">
-      <li>입회 시 실버 90만 / 골드 150만 포인트 지급 (1pt=1엔)</li>
-      <li>투어 요금 결제 시 포인트 전액, 현금+포인트 복합, 현금 전액 결제</li>
-      <li>모바일 선결제(현금) 금액 중 골프 요금의 10% 적립</li>
-      <li>회원 추천 시 60만 포인트 지급</li>
-      <li>위임 시 포인트 사용 불가 · 현금 결제 금액 포인트 적립 없음</li>
-    </ul>
+      <li>상기 내용은 상황에 따라 변동될 수 있습니다.</li>
+    
 
     <div class="ms-xfer">
       <b>회원증서</b>
@@ -3266,7 +3272,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <ul>
           <li>개인: 신분증, 여권 사본, 인감증명서 (정회원 및 기명회원 각각 필요) / 개인사업자인 경우 사업자등록증 추가</li>
           <li>법인: 사업자등록증, 법인등기부등본, 법인인감증명서, 기명회원 2명의 신분증 및 여권 사본과 인감증명서</li>
-          <li>공통서류: 입회신청서, 위임/동의서 (회원의 신고대행 동의서 또는 위임장)</li>
+          <li>공통서류: 입회신청서, 회원증서, 위임/동의서 (회원의 신고 대행 동의서 또는 위임장)</li>
         </ul>
       </div>
       <div>
@@ -3286,7 +3292,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 
     <div class="ms-actions">
       <button class="btn-solid" data-open="inquiry" data-dclose style="border:0;cursor:pointer;font-family:var(--lat)">평생 멤버십 상담신청</button>
-      <span class="tel"><em>입회문의</em>1899-0721</span>
+      <span class="tel"><em>입회문의</em>02-2051-1243</span>
     </div>
   </div>
 </template>
@@ -4120,11 +4126,12 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="fld">
         <span class="lab" id="iInterestLab" style="display:block;font-size:11.5px;letter-spacing:.06em;color:var(--moss);margin-bottom:8px">관심 멤버십 <b style="color:var(--brass);font-weight:400">*</b></span>
         <div class="ichips" role="radiogroup" aria-labelledby="iInterestLab">
-          <label class="ichip"><input type="radio" name="관심사항" value="실버 멤버십" required><span>실버 · 3,000만원</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="골드 멤버십"><span>골드 · 4,800만원</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="실버 · 골드 비교"><span>등급 비교 상담</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="브론즈 멤버십" required><span>브론즈 · 1,080만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="실버 멤버십"><span>실버 · 2,280만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="골드 멤버십"><span>골드 · 3,680만원</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="등급 비교"><span>등급 비교 상담</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="법인 멤버십"><span>법인 멤버십</span></label>
-          <label class="ichip"><input type="radio" name="관심사항" value="포인트 · 혜택 문의"><span>포인트 · 혜택</span></label>
+          <label class="ichip"><input type="radio" name="관심사항" value="회원 요금 · 혜택 문의"><span>회원 요금 · 혜택</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="양도 · 명의변경"><span>양도 · 명의변경</span></label>
           <label class="ichip"><input type="radio" name="관심사항" value="기타 문의"><span>기타 문의</span></label>
         </div>
@@ -4148,7 +4155,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     <div id="inqDone" class="done-view" style="display:none">
       <p class="mk">✓</p>
       <h3 style="margin-top:18px">신청이 접수되었습니다</h3>
-      <p class="sub" style="margin-top:12px">담당자가 곧 연락드리겠습니다.<br>급하신 경우 1899-0721 으로 문의해 주세요.</p>
+      <p class="sub" style="margin-top:12px">담당자가 곧 연락드리겠습니다.<br>급하신 경우 02-2051-1243 으로 문의해 주세요.</p>
       <button class="go" data-close>확인</button>
     </div>
   </div>
@@ -4785,7 +4792,7 @@ document.querySelectorAll('[data-gal]').forEach(initGal);
       }).catch(function(){});
     }).catch(function(){
       btn.disabled=false; btn.textContent='상담 신청하기';
-      note('접수에 실패했습니다. 잠시 후 다시 시도하시거나 1899-0721 으로 연락해 주세요.');
+      note('접수에 실패했습니다. 잠시 후 다시 시도하시거나 02-2051-1243 으로 연락해 주세요.');
     });
   });
 })();
