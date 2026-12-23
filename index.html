@@ -2956,6 +2956,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="dd">
         <a href="#ruriko">Rurikoh <em>루리코 · 117실</em></a>
         <a href="#hatori">Hatori <em>하토리 · 67실</em></a>
+        <a href="#bizhotel">Business Hotel <em>비즈니스 호텔</em></a>
         <a href="#wakasastay">Wakasa CC Resort <em>와카사 골프리조트 · 11실</em></a>
       </div></span>
     <span class="gi"><a href="#experience">EXPERIENCE</a>
@@ -2993,7 +2994,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="cat">
         <a class="thumb" href="#stay"><img decoding="async" data-src="images/rk_main.webp" alt="" width="1320" height="850" srcset="images/rk_main_m.webp 900w, images/rk_main.webp 1320w" sizes="(max-width:720px) 92vw, (max-width:1080px) 48vw, 46vw"><b><i>泊</i><u>STAY</u></b></a>
         <ul><li><a href="#ruriko">루리코</a></li><li><a href="#hatori">하토리</a></li>
-        <li><a href="#wakasastay">와카사 골프리조트</a></li><li><a href="#stay">객실 이용 안내</a></li></ul>
+        <li><a href="#bizhotel">비즈니스 호텔</a></li><li><a href="#wakasastay">와카사 골프리조트</a></li><li><a href="#stay">객실 이용 안내</a></li></ul>
       </div>
       <div class="cat">
         <a class="thumb" href="#experience"><img decoding="async" data-src="images/onsengai_hero.webp" alt="" width="2400" height="1627" srcset="images/onsengai_hero_m.webp 820w, images/onsengai_hero.webp 2400w" sizes="100vw"><b><i>湯</i><u>ONSEN</u></b></a>
@@ -3745,8 +3746,18 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <img loading="lazy" decoding="async" src="images/ht_main.webp" srcset="images/ht_main_m.webp 820w, images/ht_main.webp 1000w" sizes="(max-width:900px) 100vw, 20vw" alt="">
       <span class="go2"><span class="go2t">자세히 보기</span><span class="go2i"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
     </button>
-    <button type="button" class="card" data-panel="wakasastay" onclick="return openPanel('wakasastay'),false" aria-label="와카사 골프리조트 상세 보기">
+    <button type="button" class="card" data-panel="bizhotel" onclick="return openPanel('bizhotel'),false" aria-label="비즈니스 호텔 상세 보기">
       <span class="idx">03</span>
+      <span class="tx">
+        <span class="jp">BUSINESS HOTEL</span>
+        <h3>비즈니스 호텔</h3>
+        <p>부담은 가볍게, 머무름의 편리함은 그대로. 합리적인 가격의 객실에서 편안히 쉬고, 다음 라운드를 산뜻하게 시작해 보십시오.</p>
+      </span>
+      <img loading="lazy" decoding="async" src="images/bh_main.webp" sizes="(max-width:900px) 100vw, 20vw" alt="">
+      <span class="go2"><span class="go2t">자세히 보기</span><span class="go2i"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    </button>
+    <button type="button" class="card" data-panel="wakasastay" onclick="return openPanel('wakasastay'),false" aria-label="와카사 골프리조트 상세 보기">
+      <span class="idx">04</span>
       <span class="tx">
         <span class="jp">WAKASA CC RESORT</span>
         <h3>와카사 골프리조트</h3>
@@ -3808,6 +3819,14 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 </div>
 </template>
 
+<template class="cbody-tpl" data-panel="bizhotel">
+<div class="sv">
+  <div class="sv-hero">
+    <img class="sv-img" loading="lazy" decoding="async" src="images/bh_main.webp" width="680" height="383" alt="비즈니스 호텔 로비">
+    <div class="sv-lead"><p class="sv-jp">BUSINESS HOTEL</p><h3 class="sv-name">비즈니스 호텔</h3><p class="sv-desc">부담은 가볍게, 머무름의 편리함은 그대로. 합리적인 가격의 객실에서 편안히 쉬고, 다음 라운드를 산뜻하게 시작해 보십시오.</p></div>
+  </div>
+</div>
+</template>
 <template class="cbody-tpl" data-panel="wakasastay">
 <div class="sv">
   <div class="sv-hero">
