@@ -695,6 +695,8 @@ header.hide{transform:translateY(-102%)}
 .ms-differs .n{font-family:var(--lat);font-size:12px;letter-spacing:.28em;color:var(--brass);display:block;margin-bottom:8px}
 .ms-differs h4{font-size:clamp(16px,1.35vw,20px);font-weight:300;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
 .ms-differs p{margin:0;font-size:13.5px;color:#2F3A32;line-height:1.85}
+.ms-app{display:inline-block;margin-top:14px;padding:6px 0 5px;font-size:13.5px;font-weight:400;color:#7A5F2C;border-bottom:1px solid var(--brass);transition:color .35s}
+.ms-app:hover{color:var(--ink)}
 @media(max-width:720px){.ms-differs{grid-template-columns:1fr}}
 .ms-admin{display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:16px;margin-top:26px}
 .ms-admin > div{padding:22px 24px;border:1px solid rgba(165,133,74,.32);
@@ -2788,7 +2790,7 @@ img{max-width:100%}
     return true;
   };
 
-  window.openMsDetail=function(){
+  window.openMsDetail=function(at){
     var panel=el('dpanel'), tpl=el('msDetailTpl');
     if(!panel||!tpl) return false;
     if(!P.cache['ms-detail']){
@@ -2803,9 +2805,16 @@ img{max-width:100%}
     panel.querySelector('.dhead .tt').textContent='멤버십 안내';
     panel.querySelector('.dhead .mt').textContent='Bronze · Silver · Gold';
     var dnav=panel.querySelector('.dnav'); if(dnav) dnav.style.display='none';
-    panel.querySelector('.sheet').scrollTop=0;
+    var sheet=panel.querySelector('.sheet'), spot=at?body.querySelector('[data-ms-at="'+at+'"]'):null;
+    function place(){
+      var y=0, n=spot;
+      while(n && n!==sheet){ y+=n.offsetTop; n=n.offsetParent }
+      if(spot) y-=panel.querySelector('.dhead').offsetHeight+24;
+      try{ sheet.scrollTo({top:y,behavior:'instant'}) }catch(e){ sheet.scrollTop=y }
+    }
+    place();
     document.body.classList.add('panel-open');
-    setTimeout(function(){ var c=panel.querySelector('.dclose'); if(c) c.focus() },420);
+    setTimeout(function(){ var c=panel.querySelector('.dclose'); if(c) c.focus({preventScroll:true}) },420);
     return true;
   };
 
@@ -2831,7 +2840,7 @@ img{max-width:100%}
     e.preventDefault();
     var mg=document.getElementById('mega');
     if(mg){ mg.classList.remove('open'); var b=document.getElementById('bg'); if(b) b.setAttribute('aria-expanded','false') }
-    openMsDetail();
+    openMsDetail(btn.getAttribute('data-ms-open'));
   });
 
   document.addEventListener('DOMContentLoaded',function(){
@@ -3127,7 +3136,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <article>
         <span class="n">04</span>
         <h4>예약의 투명성이 다릅니다</h4>
-        <p>일본 골프 멤버십 최초 회원 전용 앱. 예약 · 일정 관리 · AI 맞춤 스케줄 · 알림 · 결제까지 투명하게 운영합니다. 회원전담 예약팀이 함께합니다.</p>
+        <p>일본 골프회원권 최초, AI비서를 통한 “회원 전용 예약APP”을 운영합니다.<br>예약 · 일정 관리 · AI 맞춤 스케줄 · 알림 · 결제까지 투명하게 확인하실 수 있으며, 회원전담 예약팀이 함께합니다.</p>
+        <a class="ms-app" href="https://hki.golf.k-biz.ai/" target="_blank" rel="noopener">회원전용 앱으로 가기 <span aria-hidden="true">→</span></a>
       </article>
     </div>
 
@@ -3209,7 +3219,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <article><span class="n">06</span><h4>세 개의 프라이빗 클럽</h4><p>야마시로 · 후쿠이 국제 · 와카사, 하나의 멤버십으로 세 곳을 이용합니다.</p></article>
     </div>
 
-    <div class="ms-bh" style="margin-top:clamp(36px,4vw,52px)">
+    <div class="ms-bh" data-ms-at="compare" style="margin-top:clamp(36px,4vw,52px)">
       <h3>상세 비교</h3>
       <span class="eyebrow" style="margin:0">Compare</span>
     </div>
@@ -3274,7 +3284,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <li>상기 내용은 상황에 따라 변동될 수 있습니다.</li>
     </ul>
 
-    <div class="ms-admin">
+    <div class="ms-admin" data-ms-at="docs">
       <div>
         <b>회원증서</b>
         <p>야마시로GC · 후쿠이국제CC · 와카사CC 공동 발행</p>
@@ -4082,15 +4092,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <h2 style="font-size:clamp(22px,2.4vw,32px);margin-bottom:26px">이용 전 확인하세요</h2>
       <div class="faq">
         <a href="#membership" data-ms-open>멤버십 및 요금 안내</a>
-        <a href="#">멤버십 양도·명의변경</a>
-        <a href="#">계약 및 증빙서류</a>
-        <a href="#">예약 및 취소 규정</a>
-        <a href="#">객실 및 숙박 안내</a>
-        <a href="#">골프 관련 비용</a>
-        <a href="#access">교통 및 이용</a>
-        <a href="#">부대시설 및 서비스</a>
-        <a href="#">여행·관광 정보</a>
-        <a href="#">기타 안내 사항</a>
+        <a href="#membership" data-ms-open>멤버십 양도·명의변경</a>
+        <a href="#membership" data-ms-open="docs">계약 및 증빙서류</a>
+        <a href="https://hki.golf.k-biz.ai/legal/refund" target="_blank" rel="noopener">예약 및 취소 규정</a>
+        <a href="#stay">객실 및 숙박 안내</a>
+        <a href="#membership" data-ms-open="compare">골프 관련 비용</a>
+        <a href="https://hki.golf.k-biz.ai/golf/hki/facilities?lang=ko" target="_blank" rel="noopener">부대시설 및 서비스</a>
+        <a href="#experience">여행·관광 정보</a>
       </div>
     </div>
   </div>
